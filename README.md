@@ -13,8 +13,10 @@ Daarna start het spel ook zonder internet. Komt er een nieuwe versie, dan zie je
 
 ## Bronnen
 
-- Straten, water en plekken: © [OpenStreetMap](https://www.openstreetmap.org/copyright)-bijdragers. `map.json` is daarvan afgeleid en valt onder de [ODbL](https://opendatacommons.org/licenses/odbl/1-0/).
-- Gebouwen en hoogtes: [3DBAG](https://3dbag.nl) door tudelft3d en 3DGI, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). `buildings.json` is daarvan afgeleid.
+- Namen, winkels en rijbanen: © [OpenStreetMap](https://www.openstreetmap.org/copyright)-bijdragers. `map.json` is daar voor een deel van afgeleid en valt onder de [ODbL](https://opendatacommons.org/licenses/odbl/1-0/).
+- Gebouwen en daken: [3DBAG](https://3dbag.nl) door tudelft3d en 3DGI, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). `buildings.json` is daarvan afgeleid.
+- Percelen: Kadastrale kaart van het [Kadaster](https://www.kadaster.nl), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Bewerkt tot tuinen en erven.
+- Stoepen, water en groen: Basisregistratie Grootschalige Topografie (BGT), CC0. Hoogtes: Actueel Hoogtebestand Nederland (AHN), CC0. Dakkleuren: luchtfoto van Beeldmateriaal Nederland. Alle drie via [PDOK](https://www.pdok.nl).
 - [three.js](https://threejs.org): MIT, zie `vendor/three/LICENSE.txt`. Lettertypes Barlow en Barlow Condensed: SIL Open Font License, zie `vendor/letters/OFL.txt`.
 
 De straten zijn echt. Alle personages, bedrijven en gebeurtenissen zijn verzonnen.
