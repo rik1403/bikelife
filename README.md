@@ -1,2 +1,22 @@
-# bikelife
-Bikelife OBL
+# Bikelife OBL
+
+Een openwereldspel op brommers en crossmotoren in het echte Oud-Beijerland, met een verhaal, politie, races en auto's.
+
+**[Speel het hier](https://rik1403.github.io/bikelife/)**, op je telefoon of computer.
+
+## Als app
+
+- **Android en computer:** open de link in Chrome of Edge en kies in het menu van het spel **Zet op je beginscherm** of **Installeer als app**.
+- **iPhone en iPad:** open de link in Safari, tik op het deelknopje en kies **Zet op beginscherm**.
+
+Daarna start het spel ook zonder internet. Komt er een nieuwe versie, dan zie je dat in het menu.
+
+## Bronnen
+
+- Straten, water en plekken: © [OpenStreetMap](https://www.openstreetmap.org/copyright)-bijdragers. `map.json` is daarvan afgeleid en valt onder de [ODbL](https://opendatacommons.org/licenses/odbl/1-0/).
+- Gebouwen en hoogtes: [3DBAG](https://3dbag.nl) door tudelft3d en 3DGI, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). `buildings.json` is daarvan afgeleid.
+- [three.js](https://threejs.org): MIT, zie `vendor/three/LICENSE.txt`. Lettertypes Barlow en Barlow Condensed: SIL Open Font License, zie `vendor/letters/OFL.txt`.
+
+De straten zijn echt. Alle personages, bedrijven en gebeurtenissen zijn verzonnen.
+
+Deze map wordt automatisch gemaakt en bevat alleen het kant-en-klare spel.

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-U5CivLEiAOMkFWxchDkgiPxB310jf1Gtm9PpD3tmmP0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Bikelife OBL</title>
+<meta name="description" content="Scheur op brommers en crossmotoren door het echte Oud-Beijerland. Openwereldspel met een verhaal, politie, races, wapens en auto’s, op je telefoon of computer.">
+<link rel="manifest" href="app.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bikelife OBL">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bikelife OBL">
+<meta property="og:description" content="Scheur op brommers en crossmotoren door het echte Oud-Beijerland. Openwereldspel met een verhaal, politie, races, wapens en auto’s, op je telefoon of computer.">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:url" content="https://rik1403.github.io/bikelife/">
+<meta property="og:image" content="https://rik1403.github.io/bikelife/beelden/deel.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#14171b">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icoon-192.png">
+<link rel="apple-touch-icon" href="assets/icoon-180.png">
+<link rel="preload" as="image" href="assets/menu.webp">
+<link rel="preload" as="fetch" href="map.json" crossorigin>
+<link rel="preload" as="fetch" href="buildings.json" crossorigin>
+<link rel="stylesheet" href="css/hud.css">
+<style>
+  html, body { margin: 0; height: 100%; background: #14171b; overflow: hidden; overscroll-behavior: none; }
+  #beeld { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; }
+  #fout { position: fixed; inset: 0; z-index: 50; display: grid; place-content: center; gap: 14px; padding: 24px max(24px, env(safe-area-inset-right)) 24px max(24px, env(safe-area-inset-left)); background: #14171b; color: #f4f1ea; font: 500 17px/1.5 Barlow, "Segoe UI", sans-serif; text-align: center; }
+  #fout[hidden] { display: none; }
+  #fout p { margin: 0; max-width: 34em; }
+  #fout button { justify-self: center; min-height: 44px; padding: 0 22px; border: 0; border-radius: 6px; background: #f5b800; color: #14171b; font: inherit; font-weight: 600; cursor: pointer; }
+</style>
+</head>
+<body>
+<canvas id="beeld" tabindex="-1" aria-label="Spelbeeld"></canvas>
+<div id="hud"></div>
+<div id="fout" role="alert" hidden><p></p><button type="button">Opnieuw laden</button></div>
+<script>
+  // Vangt ook fouten op die ontstaan vóór het spel zelf draait (geen verbinding, oude browser)
+  function toonFout(tekst) { const f = document.getElementById('fout'); f.querySelector('p').textContent = tekst; f.hidden = false; }
+  document.querySelector('#fout button').addEventListener('click', () => location.reload());
+  addEventListener('error', e => { if (e.target.tagName === 'SCRIPT') toonFout('Het spel kon niet worden geladen. Controleer je verbinding en probeer het opnieuw.'); }, true);
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
