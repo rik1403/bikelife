@@ -12,6 +12,19 @@
 .balken i:first-child { top: 0; transform: translateY(-101%); }
 .balken i:last-child { bottom: 0; transform: translateY(101%); }
 .film .balken i { transform: none; }
+
+/* ---- Zoeker tijdens het filmen ---- */
+.hud .zoeker { position: absolute; inset: 0; margin: auto; width: min(62vh, 54vw); height: min(44vh, 40vw); pointer-events: none; }
+.zoeker i { position: absolute; width: 34px; height: 34px; border: 3px solid rgb(255 255 255 / .6); transition: border-color .15s; }
+.zoeker i:nth-child(1) { left: 0; top: 0; border-right: 0; border-bottom: 0; }
+.zoeker i:nth-child(2) { right: 0; top: 0; border-left: 0; border-bottom: 0; }
+.zoeker i:nth-child(3) { left: 0; bottom: 0; border-right: 0; border-top: 0; }
+.zoeker i:nth-child(4) { right: 0; bottom: 0; border-left: 0; border-top: 0; }
+.zoeker.goed i { border-color: #7fe09a; }
+.zoeker b { position: absolute; left: 14px; bottom: 12px; font-size: 15px; font-weight: 600; color: #fff; text-shadow: 0 1px 3px rgb(0 0 0 / .7); opacity: .55; }
+.zoeker b::before { content: ''; display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 50%; background: #8b9094; }
+.zoeker.goed b { opacity: 1; }
+.zoeker.goed b::before { background: #e5382c; }
 .film > :is(.radar, .rechts, .links, .straat, .snelheid, .radio, .wheelie, .richt, .post, .hint, .bericht) { visibility: hidden; }
 
 /* ---- Politiesterren, radio, opslaan, berichten ---- */
@@ -161,6 +174,9 @@
 .app-boek li { display: flex; align-items: center; justify-content: space-between; gap: 1em; padding: .5em 0; border-bottom: 1px solid #d9d4c6; } .app-boek b { flex: none; font: 600 1.14em/1.2 var(--smal); } .app-boek .bij { color: #2a6b1c; } .app-boek .af { color: #a5301b; }
 .app-prestaties li { display: flex; align-items: flex-start; gap: .8em; padding: .62em 0; border-bottom: 1px solid #d9d4c6; } .app-prestaties > li > svg { flex: none; width: 1.9em; height: 1.9em; margin-top: .1em; color: #a9a59a; } .app-prestaties .klaar > svg { color: #b98300; } .app-prestaties span { flex: 1; } .app-prestaties b { font: 600 1.12em/1.25 var(--smal); } .app-prestaties li:not(.klaar) b { color: #55534d; } .app-prestaties .meter { margin-top: .4em; background: #d9d4c6; } .app-prestaties .meter u { display: block; height: 100%; background: #1b4c98; }
 .app-cijfers div { display: flex; justify-content: space-between; gap: 1em; padding: .38em 0; border-bottom: 1px solid #d9d4c6; } .app-cijfers dd { font: 600 1.08em/1.25 var(--smal); }
+.app-doel { padding: .9em 1.1em 1em; border-radius: .8em; background: #1b1e22; color: #fff; } .app-doel small { display: block; color: #c9c6bd; } .app-doel b { display: block; margin: .25em 0 .3em; color: var(--geel); font: 700 1.45em/1.15 var(--smal); } .app-doel p { margin: 0 0 .7em; line-height: 1.35; }
+.app-doel .meter u, .app-baas .meter u { display: block; height: 100%; background: var(--geel); } .app-doel .meter { margin-top: .4em; }
+.app-sporen { padding-left: 1.1em; list-style: disc; } .app-sporen li { margin: .35em 0; line-height: 1.35; } .app-baas li { display: grid; grid-template-columns: 1fr auto; gap: .3em .8em; padding: .5em 0; border-bottom: 1px solid #d9d4c6; } .app-baas .meter { background: #d9d4c6; } .app-baas .meter u { background: #1b4c98; }
 .app-noot { margin-top: .9em; color: #6a675f; font-size: .94em; }
 
 /* ---- Fotostand ---- */
@@ -171,6 +187,13 @@
 .foto-balk { position: absolute; left: 50%; bottom: max(1.4em, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; align-items: center; gap: 1.6em; } .foto-balk button { display: inline-flex; align-items: center; justify-content: center; gap: .5em; min-width: 7.6em; min-height: 2.8em; border: 0; border-radius: .4em; background: rgba(18, 21, 25, .84); color: var(--wit); font: 600 1.12em/1 var(--smal); cursor: pointer; } .foto-balk svg { width: 1.2em; height: 1.2em; }
 .foto-balk .foto-knip { min-width: 0; width: 4.4em; height: 4.4em; padding: .32em; border-radius: 50%; background: rgba(244, 241, 234, .3); box-shadow: 0 0 0 .22em #fff; } .foto-knip i { width: 100%; height: 100%; border-radius: 50%; background: #fff; } .foto-knip:active i { transform: scale(.88); }
 .foto-klaar { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 1.2em; background: rgba(10, 12, 15, .78); } .foto-klaar img { max-width: 78vw; max-height: 68vh; border: .7em solid #fff; border-bottom-width: 2.2em; box-shadow: 0 1em 3em rgba(0, 0, 0, .6); transform: rotate(-1.4deg); } .foto-klaar figcaption { display: flex; gap: .8em; } .foto-klaar a { text-decoration: none; }
+
+.foto-kader { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 0 200vmax rgba(10, 12, 15, .72); pointer-events: none; } .hud .foto { overflow: hidden; }
+.foto-paneel { position: absolute; right: max(1em, env(safe-area-inset-right)); top: calc(var(--t) + 3.4em); width: min(22em, calc(100vw - 2em)); max-height: calc(100% - var(--t) - 11em); overflow-y: auto; padding: .9em 1em; border-radius: .5em; background: rgba(18, 21, 25, .88); } .foto-paneel[hidden] { display: none; }
+.foto-paneel label { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .2em .8em; padding: .35em 0; font: 600 1.05em/1.3 var(--smal); } .foto-paneel input[type=range] { flex: 1 1 100%; height: 1.8em; accent-color: var(--geel); } .foto-paneel output { color: var(--geel); } .foto-paneel select { min-height: 2.3em; padding: 0 .6em; border: 1px solid rgba(244, 241, 234, .4); border-radius: .35em; background: #16181b; color: #fff; font: 600 max(16px, 1em)/1.2 var(--smal); }
+.foto-paneel .foto-vink { justify-content: flex-start; } .foto-vink input { width: 1.4em; height: 1.4em; accent-color: var(--geel); }
+.foto-filters { display: flex; flex-wrap: wrap; gap: .4em; margin-bottom: .5em; } .foto-filters button { padding: .5em .8em; border: 0; border-radius: .35em; background: rgba(244, 241, 234, .14); color: var(--wit); font: 600 1em/1.2 var(--smal); cursor: pointer; } .foto-filters [aria-pressed=true] { background: var(--geel); color: #16181b; }
+.compact:not(.staand) .foto-paneel { top: .6em; max-height: calc(100% - 1.2em); } .compact:not(.staand) .foto-balk { left: 38%; }
 
 /* ---- Menu: vraag; opties: voortgang ---- */
 .menu-vraag { margin-bottom: .8em; max-width: 30em; font-size: 1.14em; }

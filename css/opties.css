@@ -145,3 +145,10 @@
 .hud.staand.toon-hud > .snelheid { bottom: calc(56% + 1em); } .hud.staand.toon-hud > .hint { left: 50%; bottom: calc(56% + 5.4em); }
 .staand .opties { inset: auto 0 0; width: 100%; height: 64%; border-radius: 1em 1em 0 0; overflow: hidden; animation-name: gesprek; }
 .staand.toon-hud .opties { height: 56%; }
+
+/* Codes */
+.codes-rij input { width: 100%; min-width: 0; padding: .45em .7em; border: 1px solid rgba(244, 241, 234, .4); border-radius: .35em; background: rgba(8, 9, 11, .7); color: #fff; font: 600 max(16px, 1.15em)/1.3 var(--smal); text-transform: uppercase; user-select: text; -webkit-user-select: text; }
+.codes-rij input::placeholder { text-transform: none; color: #9b988f; } .codes-rij .knop { font-size: 1.16em; }
+.codes-melding { min-height: 1.5em; padding: .4em .95em 0; font-weight: 600; color: var(--geel); } .codes-melding.fout { color: #ffc24a; }
+.codes-noot, .codes > h3 + p { padding: .2em .95em 0; font-size: .9em; color: #b4b1a8; }
+.regel code { display: inline-block; max-width: 100%; box-sizing: border-box; margin-left: .15em; padding: .06em .45em .1em; border-radius: .25em; background: rgba(244, 241, 234, .12); color: var(--geel); font: 600 .86em/1.3 var(--smal); letter-spacing: .04em; overflow-wrap: anywhere; }
