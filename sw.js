@@ -16,7 +16,7 @@ const FILES = {
  "css/schermen.css": "c89f407eb6",
  "index.html": "cef9c1ec66",
  "js/audio/worker.js": "023828c123",
- "js/main.js": "79bcc5b33f",
+ "js/main.js": "6bf091cd8a",
  "kaart.bin": "7608536132",
  "vendor/letters/barlow-condensed-latin-500-normal.woff2": "e8cdddcef5",
  "vendor/letters/barlow-condensed-latin-600-normal.woff2": "1db1bfc7c7",
